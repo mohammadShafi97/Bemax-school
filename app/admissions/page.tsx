@@ -21,7 +21,10 @@ export default function AdmissionsPage() {
         imagePath="/tree.webp"
         title={"Welcome to the\nBE MAX Family."}
         subtitle="Step into a world of unparalleled education, where joy, technology, and holistic growth come together. We invite students from all backgrounds to join a community that celebrates every child's unique potential."
-        primaryAction={{ text: "Apply Online Now", href: "#apply" }}
+        primaryAction={{
+          text: "Apply Online Now",
+          onClick: () => window.dispatchEvent(new Event("openPopupForm")),
+        }}
         secondaryAction={{ text: "Book a Campus Tour", href: "/contact" }}
       />
 

@@ -6,16 +6,35 @@ import { FiMenu, FiX } from "react-icons/fi";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
+/**
+ * Returns the admission academic year label (e.g. "2027-28").
+ * Starting in November, admissions shift to the next calendar year cycle
+ * (e.g. Nov 2012 -> "2013-14").
+ */
+export function getAdmissionYearRange(date: Date = new Date()): string {
+  const currentYear = date.getFullYear();
+  const currentMonth = date.getMonth(); // 0-indexed: 10 = November, 11 = December
+  const startYear = currentMonth >= 10 ? currentYear + 1 : currentYear;
+  const endYearShort = String((startYear + 1) % 100).padStart(2, "0");
+  return `${startYear}-${endYearShort}`;
+}
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [admissionYear, setAdmissionYear] = useState(() =>
+    getAdmissionYearRange(),
+  );
   const pathname = usePathname();
 
   useEffect(() => {
+    setAdmissionYear(getAdmissionYearRange());
     const handleScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const applyButtonLabel = `Apply for ${admissionYear}`;
 
   const isTransparent = pathname === "/" && !scrolled && !isOpen;
 
@@ -35,13 +54,12 @@ const Navbar = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.6 }}
-      className={`fixed w-full z-50 transition-all duration-300 ${
-        isTransparent
+      className={`fixed w-full z-50 transition-all duration-300 ${isTransparent
           ? "bg-transparent py-4"
           : scrolled
             ? "bg-white/90 backdrop-blur-md shadow-lg py-2"
             : "bg-white py-4 shadow-sm"
-      }`}
+        }`}
     >
       <div className="max-w-400 mx-auto px-4 sm:px-6 lg:px-8 xl:px-12">
         <div className="flex justify-between items-center">
@@ -69,13 +87,12 @@ const Navbar = () => {
                 <Link
                   key={link.name}
                   href={link.path}
-                  className={`font-medium transition-colors outline-none border-0 hover:text-accent relative text-sm ${
-                    isActive
+                  className={`font-medium transition-colors outline-none border-0 hover:text-accent relative text-sm ${isActive
                       ? "text-accent"
                       : isTransparent
                         ? "text-white drop-shadow-md"
                         : "text-slate-700"
-                  }`}
+                    }`}
                 >
                   {link.name}
                   {isActive && (
@@ -90,9 +107,10 @@ const Navbar = () => {
           </div>
           <button
             onClick={() => window.dispatchEvent(new Event("openPopupForm"))}
+            suppressHydrationWarning
             className="bg-accent hidden lg:block text-white px-5 py-2.5 rounded-full font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 whitespace-nowrap"
           >
-            Apply for 2026-27
+            {applyButtonLabel}
           </button>
 
           {/* Mobile Menu Button */}
@@ -126,11 +144,10 @@ const Navbar = () => {
                     key={link.name}
                     href={link.path}
                     onClick={() => setIsOpen(false)}
-                    className={`block w-full text-center px-3 py-3 rounded-md text-lg font-medium transition-colors ${
-                      isActive
+                    className={`block w-full text-center px-3 py-3 rounded-md text-lg font-medium transition-colors ${isActive
                         ? "text-accent bg-accent/10"
                         : "text-slate-800 hover:text-accent hover:bg-slate-50"
-                    }`}
+                      }`}
                   >
                     {link.name}
                   </Link>
@@ -142,9 +159,10 @@ const Navbar = () => {
                     setIsOpen(false);
                     window.dispatchEvent(new Event("openPopupForm"));
                   }}
+                  suppressHydrationWarning
                   className="w-full bg-accent text-white px-4 py-4 rounded-full font-bold shadow-md block text-center mt-2 text-lg"
                 >
-                  Apply for 2026-27
+                  {applyButtonLabel}
                 </button>
               </div>
             </div>

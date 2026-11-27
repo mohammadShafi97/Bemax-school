@@ -89,7 +89,10 @@ export default function Home() {
       <Hero
         title={"Empowering the Future,\nStress-Free."}
         subtitle="Welcome to BE MAX Public School, Kollam. We provide a caring yet demanding educational environment designed to help students reach their maximum potential. Step into a world of unparalleled education, where each student is at the center of a holistic growth experience."
-        primaryAction={{ text: "Apply for Admissions", href: "/admissions" }}
+        primaryAction={{
+          text: "Apply for Admissions",
+          onClick: () => window.dispatchEvent(new Event("openPopupForm")),
+        }}
         secondaryAction={{ text: "Book a Campus Tour", href: "/contact" }}
       />
 

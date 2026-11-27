@@ -1,17 +1,17 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import ActionButton, { type ActionConfig } from "@/components/ui/ActionButton";
 
 interface HeroProps {
   title: string;
   subtitle: string;
   imagePath?: string;
   videoPath?: string;
-  primaryAction?: { text: string; href: string };
-  secondaryAction?: { text: string; href: string };
+  primaryAction?: ActionConfig;
+  secondaryAction?: ActionConfig;
 }
 
 const Hero = ({
@@ -111,20 +111,16 @@ const Hero = ({
             className="flex flex-col sm:flex-row gap-4 justify-center items-center"
           >
             {primaryAction && (
-              <Link
-                href={primaryAction.href}
+              <ActionButton
+                action={primaryAction}
                 className="w-fit sm:w-auto bg-accent text-white md:px-8  p-2 rounded-full font-bold shadow-[0_0_20px_rgba(244,63,94,0.3)] hover:shadow-[0_0_30px_rgba(244,63,94,0.5)] hover:-translate-y-1 transition-all text-lg"
-              >
-                {primaryAction.text}
-              </Link>
+              />
             )}
             {secondaryAction && (
-              <Link
-                href={secondaryAction.href}
+              <ActionButton
+                action={secondaryAction}
                 className="w-fit sm:w-auto glass text-white md:px-8  p-2 rounded-full font-bold border border-white/20 hover:bg-white/10 hover:-translate-y-1 transition-all text-lg"
-              >
-                {secondaryAction.text}
-              </Link>
+              />
             )}
           </motion.div>
         )}
