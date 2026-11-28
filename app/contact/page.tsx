@@ -95,9 +95,8 @@ export default function ContactPage() {
                   <div className="flex items-start gap-3">
                     <FiMapPin className="text-primary-500 mt-1 shrink-0" />
                     <span>
-                      Thazhuthala,
-                      <br />
-                      Kottiyam, Kerala
+                      PK Junction, Near Pushpadara Convent,
+                      Thazhuthala, Kottiyam, Kerala
                     </span>
                   </div>
                   <div className="bg-white p-3 rounded-lg text-center mt-4">

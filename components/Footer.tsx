@@ -122,30 +122,28 @@ const Footer = () => {
               <span className="w-6 h-1 bg-accent rounded-full inline-block"></span>
               Sister Organizations
             </h3>
-            <ul className="space-y-3">
+            <ul className="space-y-3 flex flex-col">
               <li className="text-primary-200 hover:text-white transition-colors cursor-pointer">
                 <a href="https://bemaxacademy.com/" target="_blank">
                   Bemax Academy
                 </a>
               </li>
-              <li className="text-primary-200 hover:text-white transition-colors cursor-pointer">
-                Be Max Global Solutions
-              </li>
-              <li className="text-primary-200 hover:text-white transition-colors cursor-pointer">
+
+              <a href="https://bemaxacademy.com/book-publications/" target="_blank" className="text-primary-200 hover:text-white transition-colors cursor-pointer">
                 Be Max Publications
-              </li>
-              <li className="text-primary-200 hover:text-white transition-colors cursor-pointer">
+              </a>
+              {/* <a href="https://play.google.com/apps/details?id=com.bemax.bemaxapps" target="_blank" className="text-primary-200 hover:text-white transition-colors cursor-pointer">
                 Be Max Learning App
-              </li>
+              </a> */}
             </ul>
-            <div className="mt-6">
+            {/* <div className="mt-6">
               <Link
                 href="/contact"
                 className="inline-block text-accent hover:text-white font-medium underline underline-offset-4 transition-colors"
               >
                 Parent Portal Login &rarr;
               </Link>
-            </div>
+            </div> */}
           </div>
 
           {/* Contact Group */}
@@ -165,7 +163,7 @@ const Footer = () => {
                   Thattamala P.O, Kollam, Kerala
                   <br />
                   <span className="text-accent text-xs mt-1 block">
-                    Coming 2027: Thazhuthala, Kottiyam
+                    Coming 2027: PK Junction, Near Pushpadara convent, Thazhuthala Kottiyam
                   </span>
                 </span>
               </div>
