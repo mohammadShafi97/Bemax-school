@@ -18,19 +18,21 @@ pages.forEach(p => {
     return;
   }
   let content = fs.readFileSync(filePath, 'utf8');
-  
+
   // Replace import
   content = content.replace(/import Hero from ["']@\/components\/ui\/Hero["'];/, 'import PageHeader from "@/components/ui/PageHeader";');
-  
+
   // Replace <Hero ... /> with <PageHeader imagePath="..." ... />
   // We need to carefully replace the <Hero tag without breaking other things.
   // Assuming <Hero \n title=... etc
   content = content.replace(/<Hero\s+title=/g, `<PageHeader imagePath="${p.image}" title=`);
-  
+
   // Also if there's any <Hero\n that doesn't start with title, we can just replace <Hero with <PageHeader
   content = content.replace(/<Hero\b/g, '<PageHeader');
   content = content.replace(/<\/Hero>/g, '</PageHeader>');
-  
+
   fs.writeFileSync(filePath, content);
   console.log('Updated:', p.file);
 });
+
+
